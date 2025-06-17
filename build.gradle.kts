@@ -15,6 +15,6 @@ dependencies {
 
     compileOnly(libs.jetbrains.annotations)
 
-    modImplementation("dev.jwall64:databridge:0.8.2-SNAPSHOT")
-    modImplementation("dev.jwall64:pseudonym-minecraft:0.3.0")
+    modImplementation("dev.jwall64:databridge:0.8.2")
+    modImplementation("dev.jwall64:pseudonym-minecraft:0.4.1")
 }

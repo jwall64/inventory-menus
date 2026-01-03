@@ -15,8 +15,8 @@ dependencies {
 
     compileOnly(libs.jetbrains.annotations)
 
-    modImplementation("me.lucko:fabric-permissions-api:0.5.0")
+    modImplementation("me.lucko:fabric-permissions-api:0.6.1")
 
-    modImplementation("dev.jwall64:databridge:0.9.0")
-    modImplementation("dev.jwall64:pseudonym-minecraft:0.4.2")
+    modImplementation("dev.jwall64:databridge:0.10.0")
+    modImplementation("dev.jwall64:pseudonym-minecraft:0.4.4")
 }

@@ -8,6 +8,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -220,7 +221,7 @@ public class InventoryMenuImpl implements InventoryMenu {
         }
     }
 
-    private static ClickType getActionType(int action, net.minecraft.world.inventory.ClickType type) {
+    private static ClickType getActionType(int action, ContainerInput type) {
         return switch (type) {
             case PICKUP -> action == 0 ? ClickType.LEFT : ClickType.RIGHT;
             case QUICK_MOVE -> action == 0 ? ClickType.SHIFT_LEFT : ClickType.SHIFT_RIGHT;
@@ -287,11 +288,11 @@ public class InventoryMenuImpl implements InventoryMenu {
         }
 
         @Override
-        public void clicked(int slot, int button, net.minecraft.world.inventory.ClickType clickType, Player player) {
+        public void clicked(int slot, int button, ContainerInput input, Player player) {
 
             if (player.level().isClientSide() || slot < 0 || slot >= items.length)
                 return;
-            InventoryMenuImpl.this.onClick(slot, (ServerPlayer) player, getActionType(button, clickType));
+            InventoryMenuImpl.this.onClick(slot, (ServerPlayer) player, getActionType(button, input));
         }
 
         @Override

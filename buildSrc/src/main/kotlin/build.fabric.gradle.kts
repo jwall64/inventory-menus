@@ -6,26 +6,23 @@ import net.fabricmc.loom.task.RemapSourcesJarTask
 plugins {
     id("build.common")
     id("build.shadow")
-    id("fabric-loom")
+    id("net.fabricmc.fabric-loom")
     id("com.gradleup.shadow")
 }
 
-sourceSets {
-    register("testmod") {
-
-        val main = sourceSets.main.get()
-
-        compileClasspath += main.compileClasspath
-        runtimeClasspath += main.runtimeClasspath
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "${rootProject.name}-tests"
+        enableGameTests = true
+        enableClientGameTests = true
+        eula = true
+        clearRunDirectory = true
+        username = "Player0"
     }
 }
 
 loom {
-    mods {
-        register(project.name + "-testmod") {
-            sourceSet(sourceSets["testmod"])
-        }
-    }
     runs {
         getByName("client") {
             runDir = "run/client"
@@ -37,19 +34,19 @@ loom {
             ideConfigGenerated(false)
             server()
         }
-        register("testmodClient") {
+        register("testClient") {
+            name = "Test Client"
+            runDir = "run/testClient"
+            ideConfigGenerated(false)
             client()
-            ideConfigGenerated(false)
-            runDir = "run/testclient"
-            name = "Testmod Client"
-            source(sourceSets.getByName("testmod"))
+            source(sourceSets.getByName("gametest"))
         }
-        register("testmodServer") {
-            server()
+        register("testServer") {
+            name = "Test Server"
+            runDir = "run/testServer"
             ideConfigGenerated(false)
-            runDir = "run/testserver"
-            name = "Testmod Server"
-            source(sourceSets.getByName("testmod"))
+            server()
+            source(sourceSets.getByName("gametest"))
         }
     }
     mixin {
@@ -57,44 +54,21 @@ loom {
     }
 }
 
-dependencies {
-    "testmodImplementation"(sourceSets.main.get().output)
-}
-
 val archiveName = Utils.getArchiveName(project, rootProject)
 
-val finalShadow = tasks.register<ShadowJar>("finalShadow") {
+tasks.named<Jar>("jar") {
+    archiveBaseName.set(archiveName)
+    archiveClassifier.set("partial")
+}
 
-    val remapJar = tasks.named<RemapJarTask>("remapJar").get()
-    dependsOn(remapJar)
-    from(zipTree(remapJar.archiveFile))
+tasks.named<ShadowJar>("shadowJar") {
+
+    val jar = tasks.named<Jar>("jar").get()
+    dependsOn(jar)
+    from(zipTree(jar.archiveFile))
 
     archiveClassifier.set("")
     archiveBaseName.set(archiveName)
 
     configurations = listOf(project.configurations["shadow"])
-}
-
-tasks.named("build") {
-    dependsOn(finalShadow)
-}
-
-tasks.named<Jar>("jar") {
-    archiveBaseName.set(archiveName)
-    archiveClassifier.set("partial-dev")
-}
-
-tasks.named<RemapJarTask>("remapJar") {
-    archiveBaseName.set(archiveName)
-    archiveClassifier.set("partial")
-    inputFile.set(tasks.named<Jar>("jar").get().archiveFile)
-}
-
-tasks.named<RemapSourcesJarTask>("remapSourcesJar") {
-    archiveBaseName.set(archiveName)
-    archiveClassifier.set("sources")
-}
-
-tasks.named<ShadowJar>("shadowJar") {
-    enabled = false
 }

@@ -13,10 +13,13 @@ dependencies {
     implementation("net.fabricmc:fabric-loader:${project.properties["fabric-loader-version"]}")
 
     compileOnly(libs.jetbrains.annotations)
+ 
+    listOf(
+        "fabric-lifecycle-events-v1"
+    ).forEach { mod ->
+        api(include(fabricApi.module(mod, "${project.properties["fabric-api-version"]}"))!!)
+    }
 
-    implementation("me.lucko:fabric-permissions-api:0.7.0")
-
-    implementation("dev.jwall64:databridge:0.11.0")
     implementation("dev.jwall64:pseudonym-minecraft:0.4.5-SNAPSHOT")
 
 
@@ -28,4 +31,5 @@ dependencies {
     for(mod in testApiModules) {
         gametestImplementation(fabricApi.module(mod, "${project.properties["fabric-api-version"]}"))
     }
+    gametestImplementation("dev.jwall64:databridge:0.12.1-SNAPSHOT")
 }

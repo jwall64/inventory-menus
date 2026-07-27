@@ -69,10 +69,10 @@ public class Functions {
                             Frame frame,
                             Void data) throws CommandSyntaxException {
 
-        InventoryMenu.ItemSupplier next = ctx -> (new ItemStack(Holder.direct(Items.LIME_STAINED_GLASS_PANE), 1, DataComponentPatch.builder()
+        InventoryMenu.ItemSupplier next = ctx -> (new ItemStack(Holder.direct(Items.STAINED_GLASS_PANE.lime()), 1, DataComponentPatch.builder()
                 .set(DataComponents.ITEM_NAME, Component.literal("Next Page"))
                 .build()));
-        InventoryMenu.ItemSupplier prev = ctx -> (new ItemStack(Holder.direct(Items.RED_STAINED_GLASS_PANE), 1, DataComponentPatch.builder()
+        InventoryMenu.ItemSupplier prev = ctx -> (new ItemStack(Holder.direct(Items.STAINED_GLASS_PANE.red()), 1, DataComponentPatch.builder()
                 .set(DataComponents.ITEM_NAME, Component.literal("Previous Page"))
                 .build()));
 
@@ -82,7 +82,7 @@ public class Functions {
         PagedInventoryMenu menu = PagedInventoryMenu.create(Message.forPipeline(parser.accept("Paged - <gui_page>/<gui_pages>"), ServerPlaceholders.COMPONENT_RESOLVER), PagedInventoryMenu.SizeProvider.dynamic(5), 256);
         menu.addBottomReservedRow(PagedInventoryMenu.RowProvider.pageControls(next, prev));
 
-        Item[] cs = new Item[]{ Items.RED_WOOL, Items.YELLOW_WOOL, Items.LIME_WOOL, Items.BLUE_WOOL };
+        Item[] cs = new Item[]{ Items.WOOL.red(), Items.WOOL.yellow(), Items.WOOL.lime(), Items.WOOL.blue() };
         for(int c = 0 ; c < cs.length; c++) {
             for(int i = 0 ; i < 64 ; i++) {
                 ItemStack is = new ItemStack(cs[c], i + 1);

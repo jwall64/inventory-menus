@@ -20,7 +20,7 @@ dependencies {
         api(include(fabricApi.module(mod, "${project.properties["fabric-api-version"]}"))!!)
     }
 
-    implementation("dev.jwall64:pseudonym-minecraft:0.4.5-SNAPSHOT")
+    implementation("dev.jwall64:pseudonym-minecraft:0.4.5")
 
 
     // Gametest API modules
@@ -31,5 +31,5 @@ dependencies {
     for(mod in testApiModules) {
         gametestImplementation(fabricApi.module(mod, "${project.properties["fabric-api-version"]}"))
     }
-    gametestImplementation("dev.jwall64:databridge:0.12.1-SNAPSHOT")
+    gametestImplementation("dev.jwall64:databridge:0.12.1")
 }

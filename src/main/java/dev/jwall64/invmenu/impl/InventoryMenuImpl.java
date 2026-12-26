@@ -249,7 +249,7 @@ public class InventoryMenuImpl implements InventoryMenu {
 
             for (int row = 0; row < rows; row++) {
                 for (int col = 0; col < 9; col++) {
-                    addSlot(new Slot(container, col + row * 9, 8 + col * 18, 18 + row * 18));
+                    addSlot(new Slot(container, col + row * 9, 8 + col * 18, 18 + row * 18, Slot.Section.CONTAINER));
                 }
             }
 
